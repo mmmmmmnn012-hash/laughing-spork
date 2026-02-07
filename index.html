@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>حاسبة الراتب</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{font-family:Arial;background:#f5f5f5;margin:0;padding:15px}
+    h2{text-align:center}
+    .box{background:#fff;padding:15px;border-radius:10px;margin-bottom:15px}
+    label{display:block;margin-top:10px}
+    input,button{width:100%;padding:10px;margin-top:5px}
+    button{background:#2196f3;color:#fff;border:none;border-radius:8px}
+    .result{font-weight:bold;margin-top:10px}
+  </style>
+</head>
+<body>
+
+<h2>💰 حاسبة الراتب</h2>
+
+<div class="box">
+  <h3>⚙️ الإعدادات</h3>
+  <label>الراتب الشهري (₺)</label>
+  <input id="salary" type="number">
+
+  <label>ساعات العمل اليومية</label>
+  <input id="hoursPerDay" type="number">
+
+  <label>قيمة ساعة الأوفر تايم (₺)</label>
+  <input id="overtimeRate" type="number">
+
+  <button onclick="saveSettings()">💾 حفظ الإعدادات</button>
+</div>
+
+<div class="box">
+  <h3>📆 الحساب</h3>
+  <label>أيام العمل</label>
+  <input id="workDays" type="number">
+
+  <label>أيام الغياب (خصم)</label>
+  <input id="absenceDays" type="number">
+
+  <label>ساعات أوفر تايم</label>
+  <input id="overtimeHours" type="number">
+
+  <button onclick="calculate()">🧮 احسب</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function saveSettings(){
+  localStorage.salary = salary.value;
+  localStorage.hoursPerDay = hoursPerDay.value;
+  localStorage.overtimeRate = overtimeRate.value;
+  alert("تم حفظ الإعدادات ✅");
+}
+
+function loadSettings(){
+  salary.value = localStorage.salary || "";
+  hoursPerDay.value = localStorage.hoursPerDay || "";
+  overtimeRate.value = localStorage.overtimeRate || "";
+}
+
+function calculate(){
+  let s = Number(salary.value);
+  let wd = Number(workDays.value);
+  let ad = Number(absenceDays.value);
+  let ot = Number(overtimeHours.value);
+  let h = Number(hoursPerDay.value);
+  let rate = Number(overtimeRate.value);
+
+  let daily = s / 30;
+  let absenceDeduction = daily * ad;
+  let overtimePay = ot * rate;
+
+  let finalSalary = (daily * wd) - absenceDeduction + overtimePay;
+
+  result.innerHTML =
+    "الراتب النهائي: " + finalSalary.toFixed(2) + " ₺<br>" +
+    "خصم الغياب: " + absenceDeduction.toFixed(2) + " ₺<br>" +
+    "أوفر تايم: " + overtimePay.toFixed(2) + " ₺";
+}
+
+loadSettings();
+</script>
+
+</body>
+</html>
