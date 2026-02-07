@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>حاسبة الراتب</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  font-family: Arial;
+  background:#111;
+  color:#fff;
+  padding:15px;
+}
+h2{color:#00eaff}
+input,button{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border-radius:6px;
+  border:none;
+}
+button{
+  background:#00eaff;
+  color:#000;
+  font-weight:bold;
+}
+.box{
+  background:#1c1c1c;
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+.result{
+  font-size:18px;
+  margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<h2>💰 حاسبة الراتب</h2>
+
+<div class="box">
+<h3>⚙️ الإعدادات</h3>
+<input id="salary" type="number" placeholder="الراتب الشهري (ليرة)">
+<input id="hoursPerDay" type="number" placeholder="ساعات العمل اليومية">
+<button onclick="saveSettings()">💾 حفظ الإعدادات</button>
+</div>
+
+<div class="box">
+<h3>📆 الحساب</h3>
+<input id="workDays" type="number" placeholder="أيام العمل">
+<input id="absenceDays" type="number" placeholder="أيام الغياب">
+<input id="overtime" type="number" placeholder="ساعات الأوفر تايم">
+<button onclick="calculate()">احسب</button>
+</div>
+
+<div class="box result" id="result"></div>
+
+<script>
+function saveSettings(){
+  localStorage.setItem("salary",salary.value);
+  localStorage.setItem("hoursPerDay",hoursPerDay.value);
+  alert("تم حفظ الإعدادات");
+}
+
+salary.value = localStorage.getItem("salary") || "";
+hoursPerDay.value = localStorage.getItem("hoursPerDay") || "";
+
+function calculate(){
+  let salaryVal = +salary.value;
+  let workDays = +workDaysInput.value;
+}
+
+function calculate(){
+  let salaryVal = +salary.value;
+  let days = +document.getElementById("workDays").value;
+  let absence = +document.getElementById("absenceDays").value;
+  let overtime = +document.getElementById("overtime").value;
+  let hours = +hoursPerDay.value;
+
+  let dayRate = salaryVal / 30;
+  let hourRate = dayRate / hours;
+
+  let base = dayRate * days;
+  let absenceDeduct = dayRate * absence;
+  let overtimePay = overtime * hourRate;
+
+  let total = base - absenceDeduct + overtimePay;
+
+  document.getElementById("result").innerHTML =
+  "💵 الراتب النهائي: " + total.toFixed(2) + " ليرة";
+}
+</script>
+
+</body>
+</html>
